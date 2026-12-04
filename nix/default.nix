@@ -18,7 +18,7 @@ flake-parts.lib.mkFlake { inherit inputs; } {
       system = pkgs.stdenv.hostPlatform.system;
       sisho = inputs.sisho.packages.${system};
       sishoLib = inputs.sisho.legacyPackages.${system};
-      tometPkgs = inputs.tomet.packages.${system};
+      bindingsPkgs = inputs.bindings.packages.${system};
     in
     {
       devShells.default = pkgs.callPackage ./dev.nix {
@@ -28,7 +28,7 @@ flake-parts.lib.mkFlake { inherit inputs; } {
           sisho.tomet-lsp
         ];
         tomet = {
-          inherit (tometPkgs) tomet-astro tomet-wasm;
+          inherit (bindingsPkgs) tomet-astro tomet-wasm;
           # A locked input has `rev`; a dirty git checkout (`just dev-local`) has
           # `dirtyRev`; a `path:` override has neither.
           rev = inputs.tomet.rev or inputs.tomet.dirtyRev or "local";

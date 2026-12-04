@@ -1,4 +1,4 @@
-<!-- Generated from tmtroot/contributing.tmt. Edit that, then `tomet export .`. -->
+<!-- Generated from tmtroot/contributing.tmt. Edit that, then `tomet-convert .`. -->
 
 # Contributing to Tomet Website
 
@@ -7,7 +7,7 @@
 - All Markdown files (`README.md`, `AGENTS.md`, `CONTRIBUTING.md`, etc.) are generated build artifacts.
 Never edit `.md` files directly.
 - Always edit the source `.tmt` files under `tmtroot/`.
-- Run `just docs` (or `tomet export .`) to regenerate Markdown files, and verify with `just docs-check`.
+- Run `just docs` (or `tomet-convert .`) to regenerate Markdown files, and verify with `just docs-check`.
 
 ## Commit Convention
 
@@ -47,5 +47,5 @@ Before committing or submitting changes, ensure all checks pass inside the Nix d
 
 - `just check`: Runs Astro and TypeScript type/syntax checks (`astro check`) and validates content collection schemas.
 - `just build`: Runs the strict production build, failing on any `tometLoader` diagnostic/parse/vault error, missing required entry/HTML, slug collision, or broken internal link/anchor in `dist/`.
-- `just docs-check`: Verifies `catasto check .`, `tomet check .`, `tomet format --check .`, and `tomet export --check .` on this repository's `.tmt` / `.ctmt` sources, locked dependencies, and generated Markdown files.
+- `just docs-check`: Verifies `catasto check .`, `tomet check .`, `tomet format --check .`, and `tomet-convert --check .` on this repository's `.tmt` / `.ctmt` sources, locked dependencies, and generated Markdown files.
 
